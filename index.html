@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roshan Ramamurthy · XR &amp; Applied AI Developer</title>
-<meta name="description" content="Roshan Ramamurthy builds real-time XR and applied AI software: hand-tracked robot teleoperation, a mixed reality CPR trainer, an AR field guide for iPhone, and a voice-first AI assistant. CS&amp;E at The Ohio State University.">
+<meta name="description" content="Roshan Ramamurthy builds real-time XR and applied AI software: hand-tracked robot teleoperation, a mixed reality CPR trainer, a hackathon-winning AR furniture assembly checker, and a voice-first AI assistant. CS&amp;E at The Ohio State University.">
 <meta property="og:title" content="Roshan Ramamurthy · XR &amp; Applied AI Developer">
 <meta property="og:description" content="Real-time XR and applied AI projects on Quest 3, iPhone, and real robots. Play browser versions of two of them. Seeking a Summer 2027 internship in VR/AR/XR, AI, or software engineering.">
 <meta property="og:type" content="website">
@@ -266,6 +266,25 @@ ul { margin: 0; }
 .feature { padding: 40px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
 @media (max-width: 920px) { .feature { grid-template-columns: 1fr; padding: 26px; gap: 28px; } }
 .proj-body { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+/* Furnisure phone player */
+.fs-player { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 18px; align-items: center; }
+.fs-phone { position: relative; aspect-ratio: var(--ar, 384 / 848); width: 100%; border-radius: 30px; overflow: hidden; background: #000; border: 6px solid #000; box-shadow: 0 0 0 1.5px var(--line-2), 0 24px 50px rgba(0,0,0,.5); }
+.fs-phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.fs-phone .fs-pp { all: unset; position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--panel) 85%, transparent); border: 1px solid var(--line-2); color: var(--ink); }
+.fs-phone .fs-pp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fs-chapters { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fs-ch { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--deep); position: relative; overflow: hidden; }
+.fs-ch:hover { border-color: var(--line-2); }
+.fs-ch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fs-ch .n { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line-2); display: flex; align-items: center; justify-content: center; font: 400 12px/1 var(--mono); color: var(--faint); }
+.fs-ch b { display: block; font-weight: 500; color: var(--ink); }
+.fs-ch small { display: block; font-size: 13px; color: var(--faint); margin-top: 2px; }
+.fs-ch[aria-current="true"] { border-color: var(--accent); }
+.fs-ch[aria-current="true"] .n { border-color: var(--accent); color: var(--accent); }
+.fs-ch .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--accent); }
+.fs-note { font-size: 13px; color: var(--faint); }
+@media (max-width: 560px) { .fs-player { grid-template-columns: 1fr; } .fs-phone { max-width: 250px; justify-self: center; } }
+
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 12px; color: var(--soft); }
 .tag.hot { background: var(--scarlet); border-color: var(--scarlet); color: var(--white); font-weight: 600; }
@@ -349,6 +368,19 @@ ul { margin: 0; }
 .g-band { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--accent); }
 .gauge small { font-size: 12.5px; color: var(--faint); }
 
+/* Work filter */
+.work-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: -16px 0 28px; }
+.work-filter button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line-2); background: var(--panel); color: var(--soft); font: 500 14px/1 var(--sans); }
+.work-filter button:hover { border-color: var(--ink); color: var(--ink); }
+.work-filter button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.work-filter button[aria-pressed="true"] { background: var(--scarlet); border-color: var(--scarlet); color: var(--white); }
+.work-filter .c { font: 400 12px/1 var(--mono); color: var(--faint); font-variant-numeric: tabular-nums; }
+.work-filter button[aria-pressed="true"] .c { color: rgba(255,255,255,.8); }
+#work-stack [data-cat][hidden], #work-stack .duo[hidden], #work-stack .more-head[hidden] { display: none; }
+.duo.single { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 420px) { .work-filter { gap: 5px; } .work-filter button { padding: 0 10px; gap: 5px; font-size: 13px; } }
+@media (prefers-reduced-motion: no-preference) { #work-stack .card.fade-in { animation: wf-in .28s ease-out; } }
+@keyframes wf-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .more-head { display: flex; align-items: baseline; gap: 16px; margin-top: 40px; }
 .more-head h3 { font: 400 30px/1 var(--serif); color: var(--white); }
 .small-card { padding: 26px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
@@ -533,7 +565,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <div class="sp-view" id="sp-profile">
             <span class="status"><i aria-hidden="true"></i>Open to Summer 2027 VR/AR/XR, AI &amp; SWE internships</span>
             <h1>Roshan <span>Ramamurthy</span></h1>
-            <p class="lede">XR and applied AI developer at Ohio State. I build software that runs on real hardware: <strong>hand-tracked robot teleoperation, a mixed reality CPR trainer, an AR field guide for iPhone,</strong> and a voice assistant that finishes web errands on its own.</p>
+            <p class="lede">XR and applied AI developer at Ohio State. I build software that runs on real hardware: <strong>hand-tracked robot teleoperation, a mixed reality CPR trainer, a hackathon-winning AR app that catches furniture assembly mistakes,</strong> and a voice assistant that finishes web errands on its own.</p>
             <div class="ctas">
               <a class="btn primary" href="#work">See selected work
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -598,9 +630,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <p>Each project runs on a real device. I owned them end to end, from input handling and networking to the last UI animation.</p>
       </div>
 
-      <div class="stack">
+      <div class="work-filter" id="work-filter" role="group" aria-label="Filter projects">
+        <button type="button" data-f="all" aria-pressed="true">All <span class="c"></span></button>
+        <button type="button" data-f="xr" aria-pressed="false">XR/AR <span class="c"></span></button>
+        <button type="button" data-f="ai" aria-pressed="false">AI <span class="c"></span></button>
+        <button type="button" data-f="ios" aria-pressed="false">iOS <span class="c"></span></button>
+      </div>
+
+      <div class="stack" id="work-stack">
         <!-- Bro Inc. -->
-        <article class="card feature" id="proj-bro">
+        <article class="card feature" id="proj-bro" data-cat="ai ios">
           <div class="proj-body">
             <div class="tags"><span class="tag hot">Startup</span><span class="tag">Co-Founder · Aug 2026 – present</span></div>
             <h3>Bro Inc.</h3>
@@ -648,8 +687,86 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </div>
         </article>
 
+        <!-- Furnisure -->
+        <article class="card feature" id="proj-furnisure" data-cat="xr ai ios">
+          <div class="proj-body">
+            <div class="tags"><span class="tag hot">Hackathon winner</span><span class="tag">Nov 2026 · iPhone Pro LiDAR</span><span class="tag">Team of 3</span></div>
+            <h3>Furnisure</h3>
+            <p class="pitch">AR furniture assembly that catches your mistakes. Furnisure turns a flat-pack manual into a 3D step-by-step guide. After each step you walk around your build with an iPhone Pro, and every part lights up green if it's right, or red if it's missing, slanted, or out of place. We won the hackathon with it. I built that scan-and-check feature end to end, from the iOS capture to the geometry on the server.</p>
+            <ul class="bullets">
+              <li><b>Raw LiDAR, not the scene mesh.</b> ARKit's scene mesh smoothed thin rods and boards away entirely, so I replaced it with a point cloud built from the raw LiDAR depth maps while you walk around the furniture.</li>
+              <li><b>A ghost that snaps on live.</b> A see-through model of the finished step locks onto the real furniture as you scan. The live fit is pure geometry, with no AI in the loop, so tracking costs nothing to run.</li>
+              <li><b>Model-to-scan alignment.</b> Rotation search around the up axis, then scaled ICP in NumPy and SciPy (KD-tree matching, Umeyama fits). It resizes the model to match real furniture, like the desk in the demo that measured 9% smaller than its 3D model.</li>
+              <li><b>Per-part mistake checks.</b> Is each part there? Is a board slanted (plane fit to its own scan points vs. the model, flagged past 9&deg;)? Shifted? Are the feet missing, because the whole piece sits lower than it should?</li>
+              <li><b>One photo for the small stuff.</b> Screws are too small for LiDAR, so one photo per scan goes to Gemini, which returns plain-language fixes. It has a time cap, so a slow answer never holds up the result. Tap any red part to see what's wrong.</li>
+            </ul>
+            <p class="fs-note">Teammates built the Gemini manual reader and the three.js step player that the scan plugs into.</p>
+            <div class="chips"><span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">ARKit</span><span class="chip">RealityKit</span><span class="chip">LiDAR</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">NumPy</span><span class="chip">SciPy</span><span class="chip">Gemini</span></div>
+          </div>
+          <div class="side">
+            <div class="fs-player" id="fs-player">
+              <div class="fs-phone">
+                <video muted playsinline preload="none" poster="media/fs-place.jpg" aria-label="Furnisure demo recorded on an iPhone"></video>
+                <button class="fs-pp" type="button" aria-label="Play demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+              </div>
+              <ol class="fs-chapters" aria-label="Demo chapters">
+                <li><button class="fs-ch" type="button" data-src="media/fs-place.mp4" data-poster="media/fs-place.jpg"><span class="n">1</span><span><b>Place the ghost</b><small>Drag the model onto the desk, then walk around it</small></span><i class="bar"></i></button></li>
+                <li><button class="fs-ch" type="button" data-src="media/fs-catch.mp4" data-poster="media/fs-catch.jpg"><span class="n">2</span><span><b>Catch a mistake</b><small>Missing feet and slanted legs flagged in red</small></span><i class="bar"></i></button></li>
+                <li><button class="fs-ch" type="button" data-src="media/fs-pass.mp4" data-poster="media/fs-pass.jpg"><span class="n">3</span><span><b>Step passes</b><small>Every part matches, so it turns green</small></span><i class="bar"></i></button></li>
+              </ol>
+            </div>
+            <div class="panel">
+              <span class="eyebrow">What one scan does</span>
+              <ol class="steps">
+                <li><span class="n">1</span><div><b>Capture depth points</b><small>Raw LiDAR depth maps, 20 s walk-around</small></div></li>
+                <li><span class="n">2</span><div><b>Align model to scan</b><small>Rotation search + scaled ICP, size-aware</small></div></li>
+                <li><span class="n">3</span><div><b>Check every part</b><small>Present, slanted, shifted, feet on</small></div></li>
+                <li><span class="n">4</span><div><b>Green or red, in AR</b><small>Tap a red part to see the fix</small></div></li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <!-- Flickr -->
+        <article class="card feature" id="proj-flickr" data-cat="ai ios">
+          <div class="proj-body">
+            <div class="tags"><span class="tag hot">3rd place · Hack OHI/O 2026</span><span class="tag">AEP challenge · Oct 2026 · iOS</span><!-- Add when the repo is public: <a class="tag tryit" href="https://github.com/Roshanr23/HackIO" target="_blank" rel="noopener">GitHub</a> --></div>
+            <h3>Flickr: AI Power Outage Companion</h3>
+            <p class="pitch">When a storm knocks out power, people want three answers: will I lose power, when is it coming back, and what should I do now? Flickr answers all three from American Electric Power's real grid and storm damage data, and it keeps working when cell service goes down. I built the forecasting models, the offline chatbot, the phone-to-phone relay, and the app's first version.</p>
+            <ul class="bullets">
+              <li><b>Outage risk model.</b> A logistic regression trained on AEP's storm damage records matched to four years of local weather. On storms it hadn't seen, it ranked damaged circuits correctly 92% of the time (AUC 0.92), and 81% of 52 storms landed inside its predicted range.</li>
+              <li><b>Restoration estimates.</b> A simulation of AEP's repair work, run 600 times per estimate with their real damage mix and labor hours per repair. With crew pace calibrated to a real storm, 84% of real outages on an unseen storm fell inside its range, up from 16%.</li>
+              <li><b>A chatbot that can't make up numbers.</b> It answers by voice or text from the app's own data, and Apple's on-device Foundation Models only reword the answer. Any reply that adds a number the data doesn't contain is thrown away.</li>
+              <li><b>Works without cell service.</b> Nearby phones share updates over Bluetooth (Multipeer Connectivity), and answers from AEP are signed with Ed25519, so no phone in between can fake them.</li>
+              <li><b>The app itself.</b> Built the first version and its redesign: sign-in, onboarding, the storm dashboard, offline safety guides, and Siri Shortcuts.</li>
+            </ul>
+            <div class="chips"><span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">Foundation Models</span><span class="chip">Multipeer Connectivity</span><span class="chip">CryptoKit</span><span class="chip">MapKit</span><span class="chip">Python</span><span class="chip">Supabase</span></div>
+          </div>
+          <div class="side">
+            <div class="fs-player">
+              <div class="fs-phone" style="--ar: 460 / 996">
+                <video muted playsinline preload="none" poster="media/fl-home.jpg" aria-label="Flickr demo recorded on an iPhone"></video>
+                <button class="fs-pp" type="button" aria-label="Play demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+              </div>
+              <ol class="fs-chapters" aria-label="Demo chapters">
+                <li><button class="fs-ch" type="button" data-src="media/fl-home.mp4" data-poster="media/fl-home.jpg"><span class="n">1</span><span><b>Power's out</b><small>When it's back, the food clock, what to do, and the offline chat</small></span><i class="bar"></i></button></li>
+                <li><button class="fs-ch" type="button" data-src="media/fl-storm.mp4" data-poster="media/fl-storm.jpg"><span class="n">2</span><span><b>Storm on the way</b><small>Live warning, its track, and power lines it could hit near you</small></span><i class="bar"></i></button></li>
+                <li><button class="fs-ch" type="button" data-src="media/fl-whatif.mp4" data-poster="media/fl-whatif.jpg"><span class="n">3</span><span><b>What if it gets worse?</b><small>Drag the wind speed and watch outage odds change</small></span><i class="bar"></i></button></li>
+              </ol>
+            </div>
+            <div class="metric-row">
+              <div><b>0.92</b><span>AUC on unseen storms</span></div>
+              <div><b>84%</b><span>outages inside the restoration range</span></div>
+            </div>
+            <div class="metric-row">
+              <div><b>600</b><span>simulated repair runs per estimate</span></div>
+              <div><b>292</b><span>automated tests</span></div>
+            </div>
+          </div>
+        </article>
+
         <!-- Robot -->
-        <article class="card feature" id="proj-robot">
+        <article class="card feature" id="proj-robot" data-cat="xr">
           <div class="proj-body">
             <div class="tags"><span class="tag">Project · May – Jun 2026</span><span class="tag">Quest 3</span><a class="tag tryit" href="#game-robot">Play the browser version</a></div>
             <h3>VR Robot Teleoperation</h3>
@@ -673,7 +790,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
         <div class="duo">
           <!-- CPR -->
-          <article class="card mini" id="proj-cpr">
+          <article class="card mini" id="proj-cpr" data-cat="xr">
             <div class="tags"><span class="tag">Jun – Jul 2026 · Quest 3</span><a class="tag tryit" href="#game-cpr">Play the browser version</a></div>
             <h3>Mixed Reality CPR Trainer</h3>
             <!-- To add a demo later: <div class="video" data-yt="YOUTUBE_ID" data-title="CPR Trainer demo"></div> -->
@@ -687,7 +804,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </article>
 
           <!-- Winter Wild -->
-          <article class="card mini" id="proj-wild">
+          <article class="card mini" id="proj-wild" data-cat="xr ios">
             <div class="tags"><span class="tag">Aug – Oct 2026 · iOS</span></div>
             <h3>Winter Wild: AR Field Guide</h3>
             <!-- To add a demo later: <div class="video" data-yt="YOUTUBE_ID" data-title="Winter Wild demo"></div> -->
@@ -711,14 +828,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
         <div class="more-head"><h3>More projects</h3><span class="eyebrow">2025</span></div>
         <div class="duo">
-          <article class="card small-card">
+          <article class="card small-card" data-cat="xr ai">
             <span class="eyebrow">Jun – Aug 2025 · Quest 2</span>
             <h4>VR Empathy Simulator</h4>
             <div class="video" data-yt="gANNaiISuL8" data-title="VR Empathy Simulator demo"></div>
             <p class="muted">An educational VR role-play that teaches students empathy, with an LLM-powered NPC counselor for open conversation, a custom VR character controller, and UI built for standalone headsets.</p>
             <div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">LLMs</span><span class="chip">Meta Quest 2</span></div>
           </article>
-          <article class="card small-card">
+          <article class="card small-card" data-cat="xr">
             <span class="eyebrow">Oct – Nov 2025 · Ohio State</span>
             <h4>Market Stroll</h4>
             <a class="linkout" id="mediasite" href="https://mediasite.osu.edu/Mediasite/Play/d3042bf4cee243a19c67bad4f9c9e05d1d" target="_blank" rel="noopener">
@@ -1020,6 +1137,67 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   // ================= YouTube: thumbnail first, player on click =================
   const PLAY = '<svg viewBox="0 0 12 14" fill="#0D0E10" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>';
+
+  // ---- Work filter ----
+  (() => {
+    const bar = document.getElementById('work-filter'), stack = document.getElementById('work-stack');
+    if (!bar || !stack) return;
+    const cards = [...stack.querySelectorAll('[data-cat]')], btns = [...bar.querySelectorAll('button')];
+    btns.forEach(b => { const f = b.dataset.f; b.querySelector('.c').textContent = f === 'all' ? cards.length : cards.filter(c => c.dataset.cat.split(' ').includes(f)).length; });
+    const apply = f => {
+      btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f ? 'true' : 'false'));
+      cards.forEach(c => {
+        const show = f === 'all' || c.dataset.cat.split(' ').includes(f);
+        if (show && c.hidden) { c.classList.remove('fade-in'); void c.offsetWidth; c.classList.add('fade-in'); }
+        c.hidden = !show;
+      });
+      stack.querySelectorAll('.duo').forEach(d => {
+        const n = [...d.querySelectorAll(':scope > [data-cat]')].filter(c => !c.hidden).length;
+        d.hidden = n === 0; d.classList.toggle('single', n === 1);
+        const head = d.previousElementSibling;
+        if (head && head.classList.contains('more-head')) head.hidden = n === 0;
+      });
+    };
+    bar.addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (b) apply(b.dataset.f); });
+    // A link to a project that is filtered out shows everything first.
+    const reveal = id => { const el = document.getElementById(id); if (el && el.closest('[data-cat]')?.hidden) apply('all'); };
+    document.addEventListener('click', e => { const a = e.target.closest('a[href^="#proj-"]'); if (a) reveal(a.getAttribute('href').slice(1)); }, true);
+    addEventListener('hashchange', () => reveal(location.hash.slice(1)));
+    apply('all');
+    if (location.hash.startsWith('#proj-')) reveal(location.hash.slice(1));
+  })();
+
+  // ---- Phone demo players (Furnisure, Flickr) ----
+  document.querySelectorAll('.fs-player').forEach(player => {
+    const vid = player.querySelector('video'), pp = player.querySelector('.fs-pp'), chs = [...player.querySelectorAll('.fs-ch')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = -1, wantPlay = !reduce, visible = false;
+    const icon = playing => pp.innerHTML = playing
+      ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'
+      : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+    const sync = () => { const on = !vid.paused; icon(on); pp.setAttribute('aria-label', on ? 'Pause demo' : 'Play demo'); };
+    const go = (i, play) => {
+      cur = i; chs.forEach((c, k) => { c.setAttribute('aria-current', k === i ? 'true' : 'false'); c.querySelector('.bar').style.width = '0'; });
+      vid.poster = chs[i].dataset.poster; vid.src = chs[i].dataset.src;
+      if (play) vid.play().catch(() => {});
+      sync();
+    };
+    chs.forEach((c, i) => c.addEventListener('click', () => { wantPlay = true; go(i, true); }));
+    pp.addEventListener('click', () => {
+      if (cur < 0) go(0, false);
+      if (vid.paused) { wantPlay = true; vid.play().catch(() => {}); } else { wantPlay = false; vid.pause(); }
+    });
+    vid.addEventListener('play', sync); vid.addEventListener('pause', sync);
+    vid.addEventListener('ended', () => go((cur + 1) % chs.length, wantPlay && visible));
+    vid.addEventListener('timeupdate', () => { if (cur >= 0 && vid.duration) chs[cur].querySelector('.bar').style.width = (100 * vid.currentTime / vid.duration) + '%'; });
+    chs[0].setAttribute('aria-current', 'true');
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting && !player.closest('[hidden]');
+      if (visible) { if (cur < 0) go(0, wantPlay); else if (wantPlay && vid.paused) vid.play().catch(() => {}); }
+      else if (!vid.paused) vid.pause();
+    }, { threshold: 0.35 }).observe(player);
+  });
+
   document.querySelectorAll('.video[data-yt]').forEach(box => {
     const id = box.dataset.yt, title = box.dataset.title || 'Demo video';
     const btn = document.createElement('button');
