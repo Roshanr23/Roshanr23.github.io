@@ -283,6 +283,14 @@ ul { margin: 0; }
 .fs-ch[aria-current="true"] .n { border-color: var(--accent); color: var(--accent); }
 .fs-ch .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--accent); }
 .fs-note { font-size: 13px; color: var(--faint); }
+.fs-player.wide { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.fs-screen { position: relative; aspect-ratio: 16 / 9; width: 100%; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+.fs-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.fs-screen .fs-pp { all: unset; position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--panel) 85%, transparent); border: 1px solid var(--line-2); color: var(--ink); }
+.fs-screen .fs-pp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fs-player.wide .fs-chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fs-player.wide .fs-ch { height: 100%; }
+@media (max-width: 420px) { .fs-player.wide .fs-chapters { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .fs-player { grid-template-columns: 1fr; } .fs-phone { max-width: 250px; justify-self: center; } }
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -723,6 +731,41 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
                 <li><span class="n">3</span><div><b>Check every part</b><small>Present, slanted, shifted, feet on</small></div></li>
                 <li><span class="n">4</span><div><b>Green or red, in AR</b><small>Tap a red part to see the fix</small></div></li>
               </ol>
+            </div>
+          </div>
+        </article>
+
+        <!-- MonetVR -->
+        <article class="card feature" id="proj-monet" data-cat="xr">
+          <div class="proj-body">
+            <div class="tags"><span class="tag">Oct – Dec 2026 · Meta Quest 3</span><span class="tag">Standalone VR</span></div>
+            <h3>MonetVR: Step Inside Monet's Giverny</h3>
+            <p class="pitch">A narrated VR tour of Claude Monet's house and garden. You walk up to his front door, explore his salon and its paintings, drift across the lily pond while the garden turns into a living Impressionist painting, then paint your own picture and watch it bloom across the water. I built the interactions, the garden's story and shaders, and got every scene holding 72 fps on a standalone Quest 3.</p>
+            <ul class="bullets">
+              <li><b>Teleport with a paintbrush.</b> Point the brush at the floor and a spiral paints itself before you jump, in place of the usual VR teleport ray. A guided tutorial with narration unlocks each skill only once you've learned the one before it.</li>
+              <li><b>The painted boat ride.</b> A custom mobile shader paints hand-made brush strokes over the real garden, breaks crisp leaf outlines into dabs, and turns the water's reflections into strokes. The painted version runs faster than the normal one.</li>
+              <li><b>Your painting on the pond.</b> The visitor's canvas is captured, its strokes thickened so they read from a distance, and mapped onto the water with perspective correction so it looks right from the shore, for about 0.1 ms a frame.</li>
+              <li><b>72 fps on the headset.</b> The garden had over 2 million triangles of plants and ran at about 48 fps. Distance-based detail levels for nearly 1,500 plants and a lightweight shader brought it to a steady 72. In the salon I removed 574 duplicate objects and baked the lamp light, taking frame time from 31.6 ms to 6.3 ms.</li>
+              <li><b>Measured, not guessed.</b> Every change was A/B tested in builds on the Quest using its own performance logs. Turning off shadows barely helped; the real costs were per-pixel shading on leaves, duplicate geometry, and plant density.</li>
+            </ul>
+            <div class="chips"><span class="chip">Unity 6</span><span class="chip">C#</span><span class="chip">URP</span><span class="chip">HLSL shaders</span><span class="chip">Meta XR SDK</span><span class="chip">Quest 3</span></div>
+          </div>
+          <div class="side">
+            <div class="fs-player wide">
+              <div class="fs-screen">
+                <video muted playsinline preload="none" poster="media/mv-teleport.jpg" aria-label="MonetVR recorded on a Meta Quest 3"></video>
+                <button class="fs-pp" type="button" aria-label="Play demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+              </div>
+              <ol class="fs-chapters" aria-label="Demo chapters">
+                <li><button class="fs-ch" type="button" data-src="media/mv-teleport.mp4" data-poster="media/mv-teleport.jpg"><span class="n">1</span><span><b>Paint to teleport</b><small>The walk up to Monet's house</small></span><i class="bar"></i></button></li>
+                <li><button class="fs-ch" type="button" data-src="media/mv-salon.mp4" data-poster="media/mv-salon.jpg"><span class="n">2</span><span><b>A memory in the salon</b><small>Sit in his chaise; the room fades to gray</small></span><i class="bar"></i></button></li>
+                <li><button class="fs-ch" type="button" data-src="media/mv-boat.mp4" data-poster="media/mv-boat.jpg"><span class="n">3</span><span><b>The painted boat ride</b><small>The garden turns to brush strokes</small></span><i class="bar"></i></button></li>
+                <li><button class="fs-ch" type="button" data-src="media/mv-pond.mp4" data-poster="media/mv-pond.jpg"><span class="n">4</span><span><b>Your painting on the pond</b><small>Paint at the easel, see it on the water</small></span><i class="bar"></i></button></li>
+              </ol>
+            </div>
+            <div class="metric-row">
+              <div><b>48→72</b><span>fps in the garden, 2M+ plant triangles</span></div>
+              <div><b>5×</b><span>faster salon frames, 31.6 → 6.3 ms</span></div>
             </div>
           </div>
         </article>
